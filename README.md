@@ -55,6 +55,24 @@ Aplikasi ini mengimplementasikan 5 kategori utama dari bawah ke atas (E → A):
 
 5. **Buka browser di http://localhost:3000**
 
+## 🚀 Deployment ke GitHub Pages
+
+Aplikasi ini sudah dikonfigurasi untuk automatic deployment ke GitHub Pages:
+
+1. **Push ke GitHub**: Setiap push ke branch `main` akan trigger deployment
+2. **GitHub Actions**: Workflow otomatis build dan deploy
+3. **Live URL**: `https://YOUR_USERNAME.github.io/PDF-Viewer/`
+
+**Quick Deploy:**
+```bash
+# Ganti YOUR_USERNAME dengan username GitHub Anda di package.json
+git add .
+git commit -m "Deploy to GitHub Pages"
+git push origin main
+```
+
+📖 **Panduan lengkap**: Lihat [DEPLOYMENT.md](./DEPLOYMENT.md)
+
 ## 🛠️ Dependencies
 
 ### Core React
