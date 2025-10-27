@@ -103,7 +103,24 @@ PDF-Viewer/
 
 ## 🐛 Troubleshooting
 
-### Build Failed
+### Build Failed - Lock File Issues
+Jika mendapat error `npm ci` lock file tidak sinkron:
+
+```bash
+# Hapus lock file dan node_modules
+rm package-lock.json
+rm -rf node_modules
+
+# Install ulang dependencies
+npm install
+
+# Commit lock file yang baru
+git add package-lock.json
+git commit -m "Update package-lock.json"
+git push
+```
+
+### Build Failed - General
 ```bash
 # Check dependencies
 npm install
