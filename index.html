@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Perbandingan Paket PDF Viewer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="page-header">
+      <h1>Perbandingan Paket PDF Viewer</h1>
+      <p>
+        Web app ini memuat file <strong>25.04.6801_bab1.pdf</strong> dan
+        merangkum fitur dari beberapa paket pembuka PDF berdasarkan dokumen
+        <strong>sumber.md</strong>.
+      </p>
+    </header>
+
+    <main>
+      <section class="viewer-section">
+        <h2>Demo Viewer PDF.js vs Viewer Bawaan Browser</h2>
+        <p>
+          Gunakan kontrol di bawah untuk mencoba navigasi halaman menggunakan
+          <strong>Mozilla PDF.js</strong>. Di sampingnya tersedia pratinjau yang
+          memanfaatkan <code>&lt;iframe&gt;</code> bawaan browser sebagai
+          pembanding minimal.
+        </p>
+
+        <div class="viewer-grid">
+          <div class="viewer-card pdfjs-card">
+            <div class="toolbar">
+              <button id="prev-page" type="button">◀ Halaman sebelumnya</button>
+              <span id="page-info" aria-live="polite">Halaman 1 / 1</span>
+              <button id="next-page" type="button">Halaman berikutnya ▶</button>
+              <span class="toolbar-separator" aria-hidden="true"></span>
+              <button id="zoom-out" type="button">− Zoom</button>
+              <button id="zoom-in" type="button">+ Zoom</button>
+            </div>
+            <canvas id="pdf-canvas" aria-label="Tampilan PDF"></canvas>
+            <p class="viewer-note">
+              Ditopang oleh <strong>Mozilla PDF.js</strong>. Kustomisasi toolbar,
+              anotasi, atau integrasi lanjutan dapat ditambahkan di atas API
+              ini.
+            </p>
+          </div>
+
+          <div class="viewer-card iframe-card">
+            <h3>Viewer Bawaan Browser</h3>
+            <iframe
+              title="Preview PDF bawaan browser"
+              src="Materi%20tuk%20anak%20acara%20bm.pdf"
+            ></iframe>
+            <p class="viewer-note">
+              Menggunakan tag <code>&lt;iframe&gt;</code> untuk menyematkan PDF
+              secara langsung tanpa library tambahan.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="comparison-section">
+        <h2>Ringkasan Paket dan Fitur</h2>
+        <p>
+          Berikut ringkasan fitur utama dari beberapa paket yang disebutkan di
+          <strong>sumber.md</strong>, dikelompokkan berdasarkan kapabilitasnya.
+        </p>
+        <div id="package-groups" class="package-groups"></div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <small>
+        Dibuat sebagai contoh perbandingan paket PDF viewer &amp; editor. Data
+        fitur bersumber dari <em>sumber.md</em>.
+      </small>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.min.js" integrity="sha512-72U+cNqYcbA+5ZODy/4HavrIwFhXr4vj8VurDopju3NzBIutuG4l2X6ohtn9hjgq7oaC4s5gb4pcbUXSIBLTRA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.2.67/pdf.worker.min.js" integrity="sha512-E4UeICzWxKs61rYTkcT8TqiP7j5QbOsvKxWcHYFfuf7EZjoPaq9+f8weRaCOt0bEeTgJ3CnASqjHNJYwfpNQ2A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
